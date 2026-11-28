@@ -1518,3 +1518,92 @@
     font-size: 14px;
   }
 }
+/* MY PAGE POINT DESIGN */
+.pointCard {
+  background: linear-gradient(135deg, #171525, #24203b);
+  border: 1px solid rgba(155, 105, 255, 0.35);
+  border-radius: 18px;
+  padding: 24px;
+  margin-top: 20px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+}
+
+.pointCard > small {
+  color: #b99aff;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.pointCard > h2 {
+  color: #ffffff;
+  font-size: 36px;
+  margin: 12px 0 22px;
+}
+
+.pointGuide {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.pointGuide h3 {
+  color: #c5a6ff;
+  margin-top: 0;
+}
+
+.pointGuide p {
+  color: #d5d2df;
+  line-height: 1.7;
+}
+
+.pointGuide a {
+  color: #c5a6ff;
+  font-weight: 700;
+}
+
+.membershipCard {
+  background: linear-gradient(135deg, #25202e, #30283b);
+  border: 1px solid rgba(212, 173, 85, 0.35);
+  border-radius: 14px;
+  padding: 18px;
+  margin: 18px 0;
+}
+
+.membershipCard h3 {
+  color: #e5c47c;
+  font-size: 23px;
+}
+
+.membershipCard p {
+  color: #e1deea;
+  line-height: 1.7;
+}
+
+.pointCard > h3 {
+  color: #ffffff;
+  margin-top: 24px;
+}
+
+.pointCard > p {
+  padding: 12px;
+  margin: 8px 0;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 9px;
+  color: #e5e1ee;
+}
+
+@media (max-width: 600px) {
+  .pointCard {
+    padding: 18px;
+  }
+
+  .pointCard > h2 {
+    font-size: 30px;
+  }
+
+  .membershipCard {
+    padding: 15px;
+  }
+}
