@@ -79,6 +79,8 @@ const totalPrice = unitPrice !== null
   const [user, setUser] = useState<any>(null);
   const [myPoints, setMyPoints] = useState(0);
 const [pointHistory, setPointHistory] = useState<any[]>([]);
+  const [totalPurchase, setTotalPurchase] = useState(0);
+const [membership, setMembership] = useState("브론즈");
   const [authMode, setAuthMode] = useState<"signup" | "login">("signup");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -148,6 +150,33 @@ const [pointHistory, setPointHistory] = useState<any[]>([]);
           0
         )
       );
+            const { data: purchases, error: purchaseError } = await supabase
+        .from("purchases")
+        .select("amount")
+        .eq("user_id", user.id)
+        .eq("status", "approved");
+
+      if (purchaseError) {
+        console.error("구매 금액 조회 오류:", purchaseError.message);
+        return;
+      }
+
+      const total = (purchases || []).reduce(
+        (sum: number, item: any) => sum + Number(item.amount),
+        0
+      );
+
+      setTotalPurchase(total);
+
+      if (total >= 500000) {
+        setMembership("플래티넘");
+      } else if (total > 250000) {
+        setMembership("골드");
+      } else if (total > 150000) {
+        setMembership("실버");
+      } else {
+        setMembership("브론즈");
+      }
     }
 
     loadMyPoints();
@@ -574,7 +603,24 @@ const [pointHistory, setPointHistory] = useState<any[]>([]);
           <div className="pointCard">
   <small>MY POINTS</small>
   <h2>{myPoints.toLocaleString("ko-KR")} P</h2>
-  <p>구매 금액의 3% 적립</p>
+ <div className="membershipCard">
+  <small>MY MEMBERSHIP</small>
+  <h3>{membership} 회원</h3>
+  <p>
+    현재 구매 적립률 {
+      membership === "플래티넘" ? 15 :
+      membership === "골드" ? 10 :
+      membership === "실버" ? 5 : 3
+    }%
+  </p>
+  <p>누적 구매 금액: {totalPurchase.toLocaleString("ko-KR")}원</p>
+  <p>
+    매크로 1시간 이용권: {
+      membership === "플래티넘" ? "2개" :
+      membership === "브론즈" ? "없음" : "1개"
+    }
+  </p>
+</div>
   <h3>포인트 적립 내역</h3>
   {pointHistory.length === 0 ? (
     <p>아직 적립 내역이 없습니다.</p>
