@@ -4,7 +4,14 @@ import { supabase } from "@/lib/supabase";
 type Row = {id:string; title:string; description?:string; price?:string; category?:string; body?:string; is_active?:boolean; is_published?:boolean; is_approved?:boolean; sort_order?:number; created_at?:string};
 export default function Admin(){
  const [session,setSession]=useState<any>(null),[tab,setTab]=useState("services"),[rows,setRows]=useState<Row[]>([]),[message,setMessage]=useState(""),[email,setEmail]=useState(""),[password,setPassword]=useState("");
- const [draft,setDraft]=useState({title:"",description:"",price:"",category:"서든어택",body:""});
+const [draft,setDraft]=useState({
+  title:"",
+  description:"",
+  price:"",
+  category:"서든어택",
+  body:"",
+  image_url:""
+});
  const [kakao,setKakao]=useState("");
  const [recovery,setRecovery]=useState(false);
  const [newPassword,setNewPassword]=useState("");
@@ -29,7 +36,59 @@ export default function Admin(){
   else{setMessage("비밀번호가 변경되었습니다.");setRecovery(false);setNewPassword("");}
  }
  async function login(e:React.FormEvent){e.preventDefault();if(!supabase)return;const {data,error}=await supabase.auth.signInWithPassword({email,password});if(error)setMessage("로그인 실패: 아이디(이메일)와 비밀번호를 확인하세요.");else{setSession(data.session);setMessage("로그인되었습니다.");}}
- async function save(e:React.FormEvent){e.preventDefault();if(!supabase)return;let table=tab==="services"?"services":tab==="notices"?"notices":tab==="events"?"events":"reviews";let payload:any=tab==="services"?{title:draft.title,description:draft.description,price:draft.price,category:draft.category,is_active:true,sort_order:0}:tab==="reviews"?{title:draft.title,body:draft.body,is_approved:false}:{title:draft.title,body:draft.body,is_published:true};const {error}=await supabase.from(table).insert(payload);if(error)setMessage("저장 실패: "+error.message);else{setMessage("등록되었습니다.");setDraft({title:"",description:"",price:"",category:"서든어택",body:""});load();}}
+
+async function save(e:React.FormEvent){
+  e.preventDefault();
+  if(!supabase)return;
+
+  let table=tab==="services"?"services":tab==="notices"?"notices":tab==="events"?"events":"reviews";
+
+  let payload:any=tab==="services"
+    ? {
+        title:draft.title,
+        description:draft.description,
+        price:draft.price,
+        category:draft.category,
+        is_active:true,
+        sort_order:0
+      }
+    : tab==="reviews"
+      ? {
+          title:draft.title,
+          body:draft.body,
+          is_approved:false
+        }
+      : tab==="notices"
+        ? {
+            title:draft.title,
+            body:draft.body,
+            category:draft.category==="서든어택"?"공지사항":draft.category,
+            image_url:draft.image_url,
+            is_published:true
+          }
+        : {
+            title:draft.title,
+            body:draft.body,
+            is_published:true
+          };
+
+  const {error}=await supabase.from(table).insert(payload);
+
+  if(error)setMessage("저장 실패: "+error.message);
+  else{
+    setMessage("등록되었습니다.");
+    setDraft({
+      title:"",
+      description:"",
+      price:"",
+      category:"서든어택",
+      body:"",
+      image_url:""
+    });
+    load();
+  }
+}
+
  async function remove(id:string){if(!supabase||!confirm("정말 삭제할까요?"))return;const table=tab==="services"?"services":tab==="notices"?"notices":tab==="events"?"events":"reviews";const {error}=await supabase.from(table).delete().eq("id",id);setMessage(error?.message||"삭제했습니다.");load();}
  async function toggle(row:Row){if(!supabase)return;const table=tab==="services"?"services":tab==="reviews"?"reviews":tab==="events"?"events":"notices";const key=tab==="services"?"is_active":tab==="reviews"?"is_approved":"is_published";const {error}=await supabase.from(table).update({[key]:!row[key as keyof Row]}).eq("id",row.id);setMessage(error?.message||"상태를 변경했습니다.");load();}
  async function loadKakao(){if(!supabase)return;const {data}=await supabase.from("site_settings").select("value").eq("key","kakao_url").maybeSingle();setKakao(data?.value||"");}
@@ -39,7 +98,32 @@ export default function Admin(){
 
 if(!session)return <main className="adminShell"><form className="adminBox" onSubmit={login}><a className="logo" href="/">SA <b>RIPPER</b></a><h1>관리자 로그인</h1><p>등록된 관리자 계정으로 로그인하세요.</p><label>아이디 (이메일)<input type="email" required value={email} onChange={e=>setEmail(e.target.value)}/></label><label>비밀번호<input type="password" required value={password} onChange={e=>setPassword(e.target.value)}/></label><button className="btn">로그인</button><button type="button" onClick={sendRecovery}>비밀번호 재설정 이메일 받기</button>{message&&<p>{message}</p>}<a href="/">← 홈페이지로 돌아가기</a></form></main>;
 return <main className="adminShell"><div className="adminLayout"><aside className="adminSide"><a className="logo" href="/">SA <b>RIPPER</b></a><p>ADMIN PANEL</p>{[["services","상품 관리 / 가격"],["points","포인트 관리"],["notices","공지사항"],["events","이벤트"],["reviews","후기 승인"],["applications","신청 / 문의"]].map(([k,v])=><button key={k} className={tab===k?"selected":""} onClick={()=>{setTab(k);setMessage("");}}>{v}</button>)}<button onClick={()=>supabase?.auth.signOut()}>로그아웃</button><a href="/">홈페이지 보기 ↗</a></aside><section className="adminMain"><div className="adminTop"><div><small>SA RIPPER MANAGEMENT</small><h1>관리자 대시보드</h1></div><span>로그인됨</span></div>{message&&<p className="adminMessage">{message}</p>}
- {tab==="points"?<Purchases/>:tab==="applications"?<Applications/>:tab==="settings"?null:<><form className="adminForm" onSubmit={save}><h2>{tab==="services"?"상품 등록":tab==="notices"?"공지 작성":tab==="events"?"이벤트 등록":"후기 등록"}</h2><label>제목<input required value={draft.title} onChange={e=>setDraft({...draft,title:e.target.value})}/></label>{tab==="services"?<><label>카테고리<input value={draft.category} onChange={e=>setDraft({...draft,category:e.target.value})}/></label><label>가격 표시<input value={draft.price} onChange={e=>setDraft({...draft,price:e.target.value})} placeholder="예: 상담 후 안내"/></label><label>설명<textarea value={draft.description} onChange={e=>setDraft({...draft,description:e.target.value})}/></label></>:<label>내용<textarea value={draft.body} onChange={e=>setDraft({...draft,body:e.target.value})}/></label>}<button className="btn">등록하기</button></form><h2>등록된 항목</h2><div className="adminRows">{rows.map(r=><article key={r.id}><div><b>{r.title}</b><p>{r.description||r.body||r.price}</p></div><div className="rowActions"><button onClick={()=>toggle(r)}>{tab==="services"?(r.is_active?"노출 중":"숨김"):tab==="reviews"?(r.is_approved?"승인됨":"승인 대기"):(r.is_published?"게시 중":"비공개")}</button><button onClick={()=>remove(r.id)}>삭제</button></div></article>)}</div></>}
+ {tab==="points"?<Purchases/>:tab==="applications"?<Applications/>:tab==="settings"?null:<><form className="adminForm" onSubmit={save}><h2>{tab==="services"?"상품 등록":tab==="notices"?"공지 작성":tab==="events"?"이벤트 등록":"후기 등록"}</h2><label>제목<input required value={draft.title} onChange={e=>setDraft({...draft,title:e.target.value})}/></label>
+{tab==="services" ? (
+  <>
+    <label>카테고리<input value={draft.category} onChange={e=>setDraft({...draft,category:e.target.value})}/></label>
+    <label>가격 표시<input value={draft.price} onChange={e=>setDraft({...draft,price:e.target.value})} placeholder="예: 상담 후 안내"/></label>
+    <label>설명<textarea value={draft.description} onChange={e=>setDraft({...draft,description:e.target.value})}/></label>
+  </>
+) : tab==="notices" ? (
+  <>
+    <label>공지 카테고리
+      <select value={draft.category==="서든어택"?"공지사항":draft.category} onChange={e=>setDraft({...draft,category:e.target.value})}>
+        <option value="공지사항">공지사항</option>
+        <option value="업데이트">업데이트</option>
+        <option value="점검안내">점검 안내</option>
+        <option value="이벤트">이벤트</option>
+      </select>
+    </label>
+    <label>이미지 주소
+      <input value={draft.image_url} onChange={e=>setDraft({...draft,image_url:e.target.value})} placeholder="이미지 URL을 입력하세요"/>
+    </label>
+    <label>내용<textarea value={draft.body} onChange={e=>setDraft({...draft,body:e.target.value})}/></label>
+  </>
+) : (
+  <label>내용<textarea value={draft.body} onChange={e=>setDraft({...draft,body:e.target.value})}/></label>
+)}
+}<button className="btn">등록하기</button></form><h2>등록된 항목</h2><div className="adminRows">{rows.map(r=><article key={r.id}><div><b>{r.title}</b><p>{r.description||r.body||r.price}</p></div><div className="rowActions"><button onClick={()=>toggle(r)}>{tab==="services"?(r.is_active?"노출 중":"숨김"):tab==="reviews"?(r.is_approved?"승인됨":"승인 대기"):(r.is_published?"게시 중":"비공개")}</button><button onClick={()=>remove(r.id)}>삭제</button></div></article>)}</div></>}
  <div className="adminForm"><h2>카카오톡 상담 링크</h2><label>오픈채팅 URL<input value={kakao} onFocus={loadKakao} onChange={e=>setKakao(e.target.value)} placeholder="https://open.kakao.com/o/..."/></label><button className="btn" onClick={saveKakao}>링크 저장</button></div>
  </section></div></main>;
 }
