@@ -181,23 +181,9 @@ const [membership, setMembership] = useState("브론즈");
 
     loadMyPoints();
   }, [user?.id]);
-      if (error) {
-        console.error("포인트 조회 오류:", error.message);
-        return;
-      }
+     
 
-      const history = data || [];
-      setPointHistory(history);
-      setMyPoints(
-        history.reduce(
-          (sum: number, item: any) => sum + Number(item.points),
-          0
-        )
-      );
-    }
-
-    loadMyPoints();
-  }, [user?.id]);
+   
   useEffect(() => {
     (async () => {
       if (!supabase) {
