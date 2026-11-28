@@ -746,8 +746,21 @@ style={{ display: page === "reviews" ? "block" : "none" }}
             <span className="noticeDate">
               {new Date(item.created_at).toLocaleDateString("ko-KR")}
             </span>
+         
           </div>
+
+          <div className="noticeCategory">
+            {item.category || "공지사항"}
+          </div>
+
+          {item.image_url && (
+            <div className="noticeImage">
+              <img src={item.image_url} alt={item.title} />
+            </div>
+          )}
+
           <h3>{item.title}</h3>
+
           
 {item.body.includes("진행 절차") ? (
   <div className="noticeSteps">
