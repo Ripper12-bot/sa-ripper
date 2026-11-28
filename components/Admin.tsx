@@ -94,6 +94,53 @@ function Purchases(){
   const [description,setDescription]=useState("");
  const [deductUserId,setDeductUserId]=useState("");
 const [deductAmount,setDeductAmount]=useState("");
+ const [memberBalance,setMemberBalance]=useState<number | null>(null);
+const [memberTotalPurchase,setMemberTotalPurchase]=useState(0);
+const [memberLookupMsg,setMemberLookupMsg]=useState("");
+
+async function lookupMember(){
+  if(!supabase)return;
+
+  const id=deductUserId.trim();
+
+  if(!id){
+    setMemberLookupMsg("회원 ID를 입력해 주세요.");
+    return;
+  }
+
+  const {data,error}=await supabase
+    .from("point_transactions")
+    .select("points")
+    .eq("user_id",id);
+
+  if(error){
+    setMemberLookupMsg("조회 오류: "+error.message);
+    return;
+  }
+
+  const balance=(data||[]).reduce(
+    (sum,item)=>sum+Number(item.points||0),0
+  );
+
+  const {data:purchases,error:purchaseError}=await supabase
+    .from("purchases")
+    .select("amount")
+    .eq("user_id",id)
+    .eq("status","approved");
+
+  if(purchaseError){
+    setMemberLookupMsg("구매 내역 조회 오류: "+purchaseError.message);
+    return;
+  }
+
+  const total=(purchases||[]).reduce(
+    (sum,item)=>sum+Number(item.amount||0),0
+  );
+
+  setMemberBalance(balance);
+  setMemberTotalPurchase(total);
+  setMemberLookupMsg("회원 조회가 완료되었습니다.");
+}
 
   async function loadPurchases(){
     if(!supabase)return;
@@ -250,9 +297,29 @@ const [deductAmount,setDeductAmount]=useState("");
           placeholder="회원의 Supabase 사용자 ID"
         />
       </label>
+     
+     <button
+        className="btn"
+        type="button"
+        onClick={lookupMember}
+      >
+        회원 정보 조회
+      </button>
+
+      {memberLookupMsg&&<p>{memberLookupMsg}</p>}
+
+      {memberBalance!==null&&(
+        <div className="membershipCard">
+          <h3>회원 정보</h3>
+          <p>현재 보유 포인트: {memberBalance.toLocaleString("ko-KR")} P</p>
+          <p>누적 구매 금액: {memberTotalPurchase.toLocaleString("ko-KR")}원</p>
+        </div>
+      )}
 
       <label>
-        사용할 포인트
+    
+      
+       사용할 포인트
         <input
           required
           type="number"
