@@ -719,11 +719,25 @@ style={{ display: page === "reviews" ? "block" : "none" }}
   className="section"
   style={{ display: page === "notices" ? "block" : "none" }}
 >
-  <div className="wrap">
-    <div className="heading">
-      <small>NOTICE</small>
-      <h2>공지사항</h2>
+  <div className="noticeHero">
+  <div className="noticeHeroInner">
+    <div className="noticeHeroText">
+      <small>SA RIPPER NEWS</small>
+      <h1>NOT<span>ICE</span></h1>
+      <p>SA RIPPER의 새로운 소식과 중요한 안내를 확인하세요.</p>
+      <div className="noticeHeroLine"></div>
     </div>
+
+    <div className="noticeHeroVisual">
+      <div className="noticeMegaphone">📢</div>
+      <span className="noticeSpark noticeSparkOne">✦</span>
+      <span className="noticeSpark noticeSparkTwo">✧</span>
+      <span className="noticeSpark noticeSparkThree">✦</span>
+    </div>
+  </div>
+</div>
+
+<div className="wrap">
        <div className="noticeList">
       {notices.length ? notices.map(item => (
         <article className="noticeCard" key={item.id}>
