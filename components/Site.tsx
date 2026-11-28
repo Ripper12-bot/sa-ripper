@@ -509,6 +509,22 @@ style={{ display: page === "services" || page === "notices" || page === "reviews
         <h3>{item.title}</h3>
         <strong>{item.price || "상담 후 안내"}</strong>
         <p>{item.description}</p>
+        <button
+  type="button"
+  className="btn ghost"
+  onClick={() => setSelectedServiceId(
+    selectedServiceId === item.id ? "" : item.id
+  )}
+>
+  {selectedServiceId === item.id ? "상세 설명 닫기" : "상세 설명 보기"}
+</button>
+
+{selectedServiceId === item.id && (
+  <div className="serviceDetail">
+    <h4>{item.title} 상세 안내</h4>
+    <p>{item.description || "상세 설명이 준비 중입니다."}</p>
+  </div>
+)}
 
         <div className="serviceContactButtons">
           <a
