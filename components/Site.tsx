@@ -20,13 +20,17 @@ function parsePrice(price: string | null) {
   if (!numbers) return null;
 
   return Number(numbers);
+
 }
 type Post = {
   id: string;
   title: string;
   body: string;
   created_at: string;
+  category?: string;
+  image_url?: string;
 };
+
 
 const tiers = [
   { name: "브론즈", images: ["bronze-1.png", "bronze-2.png", "bronze-3.png"] },
