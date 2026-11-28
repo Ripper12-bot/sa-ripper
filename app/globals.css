@@ -1607,3 +1607,228 @@
     padding: 15px;
   }
 }
+
+/* SA RIPPER EVENT DESIGN */
+.eventPage {
+  background: #090711;
+  color: #fff;
+  padding-top: 0;
+}
+
+.eventHero {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(circle at 75% 50%, #51218b 0%, #1b1034 42%, #090711 100%);
+  border-bottom: 1px solid rgba(177, 112, 255, .25);
+  padding: 75px 24px;
+}
+
+.eventHeroInner {
+  max-width: 1100px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+.eventHeroText small,
+.eventHeading small {
+  color: #c18aff;
+  letter-spacing: 4px;
+  font-weight: 800;
+}
+
+.eventHeroText h1 {
+  font-size: clamp(60px, 10vw, 110px);
+  line-height: 1;
+  margin: 18px 0;
+  font-weight: 900;
+  letter-spacing: 5px;
+  text-shadow: 0 0 30px rgba(172, 91, 255, .5);
+}
+
+.eventHeroText h1 span {
+  color: #bd80ff;
+}
+
+.eventHeroText p {
+  color: #d7c9e9;
+  font-size: 17px;
+}
+
+.eventHeroLine {
+  width: 90px;
+  height: 4px;
+  margin-top: 28px;
+  border-radius: 10px;
+  background: #b66cff;
+  box-shadow: 0 0 18px #a34dff;
+}
+
+.eventHeroVisual {
+  position: relative;
+  width: 260px;
+  height: 220px;
+  display: grid;
+  place-items: center;
+}
+
+.eventGift {
+  font-size: 125px;
+  filter: drop-shadow(0 0 25px #b45aff);
+}
+
+.eventSpark {
+  position: absolute;
+  color: #e5c4ff;
+  font-size: 30px;
+  text-shadow: 0 0 15px #b45aff;
+}
+
+.sparkOne { top: 10px; left: 20px; }
+.sparkTwo { right: 10px; top: 45px; }
+.sparkThree { bottom: 10px; left: 55px; }
+
+.eventContent {
+  padding-top: 65px;
+  padding-bottom: 80px;
+}
+
+.eventHeading {
+  text-align: center;
+  margin-bottom: 38px;
+}
+
+.eventHeading h2 {
+  font-size: 34px;
+  margin: 12px 0;
+  color: #fff;
+}
+
+.eventHeading p {
+  color: #aaa0b8;
+}
+
+.eventCards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.eventCard {
+  overflow: hidden;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #21152f, #100d19);
+  border: 1px solid rgba(177, 112, 255, .25);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, .25);
+  transition: transform .25s, border-color .25s, box-shadow .25s;
+}
+
+.eventCard:hover {
+  transform: translateY(-6px);
+  border-color: #b66cff;
+  box-shadow: 0 12px 35px rgba(155, 75, 255, .2);
+}
+
+.eventCardImage {
+  min-height: 170px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: radial-gradient(circle, #593080, #241432 70%);
+}
+
+.eventCardImage span {
+  color: #e0c5ff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.eventCardGift {
+  font-size: 55px;
+  filter: drop-shadow(0 0 12px #c28aff);
+}
+
+.eventCardBody {
+  padding: 24px;
+}
+
+.eventCardBody small {
+  color: #bd80ff;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.eventCardBody h3 {
+  margin: 12px 0;
+  color: #fff;
+  font-size: 21px;
+}
+
+.eventCardBody p {
+  color: #c3b8cf;
+  line-height: 1.8;
+  white-space: pre-line;
+}
+
+.eventEmpty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 55px 20px;
+  border: 1px dashed rgba(177, 112, 255, .4);
+  border-radius: 18px;
+  color: #c3b8cf;
+}
+
+.eventEmpty span {
+  font-size: 55px;
+}
+
+.eventEmpty h3 {
+  color: #fff;
+  margin: 15px 0 8px;
+}
+
+@media (max-width: 700px) {
+  .eventHero {
+    padding: 55px 20px;
+  }
+
+  .eventHeroInner {
+    flex-direction: column;
+    text-align: center;
+    gap: 5px;
+  }
+
+  .eventHeroText h1 {
+    font-size: 68px;
+  }
+
+  .eventHeroLine {
+    margin: 24px auto 0;
+  }
+
+  .eventHeroVisual {
+    height: 150px;
+  }
+
+  .eventGift {
+    font-size: 95px;
+  }
+
+  .eventContent {
+    padding-top: 45px;
+  }
+
+  .eventHeading h2 {
+    font-size: 27px;
+  }
+
+  .eventCards {
+    grid-template-columns: 1fr;
+  }
+}
