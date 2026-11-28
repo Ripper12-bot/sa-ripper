@@ -92,6 +92,8 @@ function Purchases(){
   const [userId,setUserId]=useState("");
   const [amount,setAmount]=useState("");
   const [description,setDescription]=useState("");
+ const [deductUserId,setDeductUserId]=useState("");
+const [deductAmount,setDeductAmount]=useState("");
 
   async function loadPurchases(){
     if(!supabase)return;
@@ -161,6 +163,35 @@ function Purchases(){
     loadPurchases();
   }
 
+  async function deductPoints(){
+    if(!supabase)return;
+
+    const points=Number(deductAmount);
+
+    if(!deductUserId.trim() || !Number.isInteger(points) || points<=0){
+      setMsg("회원 ID와 올바른 차감 포인트를 입력해 주세요.");
+      return;
+    }
+
+    const {data,error}=await supabase.rpc(
+      "deduct_member_points",
+      {
+        p_user_id:deductUserId.trim(),
+        p_points:points,
+        p_reason:"카카오톡/디스코드 주문 포인트 사용"
+      }
+    );
+
+    if(error){
+      setMsg("포인트 차감 오류: "+error.message);
+      return;
+    }
+
+    setMsg(`${data}P 차감이 완료되었습니다.`);
+    setDeductUserId("");
+    setDeductAmount("");
+  }
+ 
   return <>
     <h2>포인트 관리</h2>
 
@@ -203,6 +234,41 @@ function Purchases(){
         구매 내역 등록
       </button>
     </form>
+   
+    <form className="adminForm" onSubmit={(e)=>{
+      e.preventDefault();
+      deductPoints();
+    }}>
+      <h3>회원 포인트 차감</h3>
+
+      <label>
+        회원 ID (UUID)
+        <input
+          required
+          value={deductUserId}
+          onChange={e=>setDeductUserId(e.target.value)}
+          placeholder="회원의 Supabase 사용자 ID"
+        />
+      </label>
+
+      <label>
+        사용할 포인트
+        <input
+          required
+          type="number"
+          min="1"
+          step="1"
+          value={deductAmount}
+          onChange={e=>setDeductAmount(e.target.value)}
+          placeholder="예: 5000"
+        />
+      </label>
+
+      <button className="btn" type="submit">
+        포인트 차감하기
+      </button>
+    </form>
+
 
     {msg&&<p>{msg}</p>}
 
@@ -219,7 +285,7 @@ function Purchases(){
             <small>{x.description||"구매 내역"} · {new Date(x.created_at).toLocaleString("ko-KR")}</small>
           </div>
           {x.status==="pending"&&(
-            <button onClick={()=>approve(x.id)}>3% 포인트 승인</button>
+            <button onClick={()=>approve(x.id)}>등급별 포인트 승인</button>
           )}
         </article>
       ))}
