@@ -2174,3 +2174,32 @@
     padding: 21px;
   }
 }
+
+/* NOTICE CATEGORY AND IMAGE */
+.noticeCategory {
+  display: inline-block;
+  margin: 12px 0;
+  padding: 6px 13px;
+  border-radius: 20px;
+  color: #e3c7ff;
+  background: rgba(166, 91, 255, .16);
+  border: 1px solid rgba(177, 112, 255, .4);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.noticeImage {
+  width: 100%;
+  max-height: 280px;
+  margin: 12px 0 20px;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #171020;
+}
+
+.noticeImage img {
+  display: block;
+  width: 100%;
+  max-height: 280px;
+  object-fit: cover;
+}
