@@ -123,7 +123,7 @@ return <main className="adminShell"><div className="adminLayout"><aside classNam
 ) : (
   <label>내용<textarea value={draft.body} onChange={e=>setDraft({...draft,body:e.target.value})}/></label>
 )}
-}<button className="btn">등록하기</button></form><h2>등록된 항목</h2><div className="adminRows">{rows.map(r=><article key={r.id}><div><b>{r.title}</b><p>{r.description||r.body||r.price}</p></div><div className="rowActions"><button onClick={()=>toggle(r)}>{tab==="services"?(r.is_active?"노출 중":"숨김"):tab==="reviews"?(r.is_approved?"승인됨":"승인 대기"):(r.is_published?"게시 중":"비공개")}</button><button onClick={()=>remove(r.id)}>삭제</button></div></article>)}</div></>}
+<button className="btn">등록하기</button></form><h2>등록된 항목</h2><div className="adminRows">{rows.map(r=><article key={r.id}><div><b>{r.title}</b><p>{r.description||r.body||r.price}</p></div><div className="rowActions"><button onClick={()=>toggle(r)}>{tab==="services"?(r.is_active?"노출 중":"숨김"):tab==="reviews"?(r.is_approved?"승인됨":"승인 대기"):(r.is_published?"게시 중":"비공개")}</button><button onClick={()=>remove(r.id)}>삭제</button></div></article>)}</div></>}
  <div className="adminForm"><h2>카카오톡 상담 링크</h2><label>오픈채팅 URL<input value={kakao} onFocus={loadKakao} onChange={e=>setKakao(e.target.value)} placeholder="https://open.kakao.com/o/..."/></label><button className="btn" onClick={saveKakao}>링크 저장</button></div>
  </section></div></main>;
 }
