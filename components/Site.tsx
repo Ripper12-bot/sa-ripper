@@ -42,7 +42,7 @@ const tiers = [
 export default function Site({
   page = "home"
 }: {
- page?: "home" | "services" | "notices" | "reviews" | "account" | "contact";
+ page?: "home" | "services" | "notices" | "event" | "reviews" | "account" | "contact";
 }) {
     const [showIntro, setShowIntro] = useState(false);
   const [introReady, setIntroReady] = useState(false);
@@ -392,9 +392,9 @@ const [membership, setMembership] = useState("브론즈");
         </a>
        <nav className="mainNav">
   <a href="/">HOME</a>
-  <a href="/#tier">RANK</a>
   <a href="/services">SERVICE</a>
   <a href="/notices">NOTICE</a>
+         <a href="/event">EVENT</a>
   <a href="/reviews">REVIEW</a>
   <a href="/contact">CONTACT</a>
 </nav>
@@ -407,7 +407,7 @@ const [membership, setMembership] = useState("브론즈");
 
     <section
   className="mainHero"
- style={{ display: page === "services" || page === "notices" || page === "reviews" || page === "account" || page === "contact" ? "none" : "block" }}
+style={{ display: page === "services" || page === "notices" || page === "reviews" || page === "account" || page === "contact" || page === "event" ? "none" : "block" }}
 >
       <div className="wrap heroInner">
         <div className="heroText">
@@ -796,7 +796,7 @@ style={{ display: page === "reviews" ? "block" : "none" }}
     <section
   id="event"
   className="section alt"
- style={{ display: "none" }}
+ style={{ display: page === "event" ? "block" : "none" }}
 >
   <div className="wrap">
     <div className="heading">
