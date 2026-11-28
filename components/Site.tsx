@@ -589,6 +589,22 @@ const [membership, setMembership] = useState("브론즈");
           <div className="pointCard">
   <small>MY POINTS</small>
   <h2>{myPoints.toLocaleString("ko-KR")} P</h2>
+            <div className="pointGuide">
+  <h3>포인트 사용 안내</h3>
+  <p>1P = 1원 할인 혜택</p>
+  <p>
+    포인트 사용은{" "}
+    <a href="https://open.kakao.com/o/g7uT2zYi" target="_blank" rel="noreferrer">
+      카카오톡 고객센터
+    </a>
+    {" "}또는{" "}
+    <a href="https://discord.gg/V8uzyT9zW" target="_blank" rel="noreferrer">
+      디스코드
+    </a>
+    로 요청해 주세요.
+  </p>
+  <p>관리자가 확인 후 포인트를 차감해 드립니다.</p>
+</div>
  <div className="membershipCard">
   <small>MY MEMBERSHIP</small>
   <h3>{membership} 회원</h3>
