@@ -49,7 +49,7 @@ export default function Site({
   const [introLeaving, setIntroLeaving] = useState(false);
   
   const [services, setServices] = useState<Item[]>([]);
-  const [serviceCategory, setServiceCategory] = useState("매크로 상품");
+ const [serviceCategory, setServiceCategory] = useState("SA 대리");
   const [selectedServiceId, setSelectedServiceId] = useState("");
 const [quantity, setQuantity] = useState(1);
 const selectedService = services.find(
@@ -470,7 +470,16 @@ const [membership, setMembership] = useState("브론즈");
       <p>SA RIPPER의 서비스 상품을 확인하세요.</p>
     </div>
     
+
 <div className="serviceCategoryTabs">
+  <button
+    type="button"
+    className={serviceCategory === "SA 대리" ? "active" : ""}
+    onClick={() => setServiceCategory("SA 대리")}
+  >
+    SA 대리
+  </button>
+
   <button
     type="button"
     className={serviceCategory === "매크로 상품" ? "active" : ""}
@@ -478,26 +487,18 @@ const [membership, setMembership] = useState("브론즈");
   >
     매크로 상품
   </button>
-
-  <button
-    type="button"
-    className={serviceCategory === "일반 상품" ? "active" : ""}
-    onClick={() => setServiceCategory("일반 상품")}
-  >
-    일반 상품
-  </button>
 </div>
 
 <div className="cards">
   {services.filter((item) =>
     (String(item.category || "").includes("매크로")
       ? "매크로 상품"
-      : "일반 상품") === serviceCategory
+      : "SA 대리") === serviceCategory
   ).length ? (
     services.filter((item) =>
       (String(item.category || "").includes("매크로")
         ? "매크로 상품"
-        : "일반 상품") === serviceCategory
+        : "SA 대리") === serviceCategory
     ).map((item) => (
       <article className="priceCard" key={item.id}>
         <small>{serviceCategory}</small>
@@ -535,39 +536,8 @@ const [membership, setMembership] = useState("브론즈");
 </div>
 
 
-    <div className="priceCalculator">
-      <h2>예상 금액 계산기</h2>
-      <p>원하는 상품과 수량을 선택해 보세요.</p>
 
-      <select
-        value={selectedServiceId}
-        onChange={(e) => setSelectedServiceId(e.target.value)}
-      >
-        <option value="">상품을 선택하세요</option>
-        {services.map((item) => (
-          <option key={item.id} value={item.id}>
-            {item.title}
-          </option>
-        ))}
-      </select>
-
-      <div>
-        <label>수량</label>
-        <input
-          type="number"
-          min="1"
-          value={quantity}
-          onChange={(e) => setQuantity(Math.max(1, Number(e.target.value)))}
-        />
-      </div>
-
-      <h3>
-        예상 금액:{" "}
-        {totalPrice !== null
-          ? `${totalPrice.toLocaleString("ko-KR")}원`
-          : "상품 가격 확인 필요"}
-      </h3>
-    </div>
+    
   </div>
 </section>
 
