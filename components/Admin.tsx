@@ -309,11 +309,43 @@ async function lookupMember(){
       {memberLookupMsg&&<p>{memberLookupMsg}</p>}
 
       {memberBalance!==null&&(
-        <div className="membershipCard">
-          <h3>회원 정보</h3>
-          <p>현재 보유 포인트: {memberBalance.toLocaleString("ko-KR")} P</p>
-          <p>누적 구매 금액: {memberTotalPurchase.toLocaleString("ko-KR")}원</p>
-        </div>
+       <div className="membershipCard">
+  <h3>회원 정보</h3>
+
+  <p>
+    현재 보유 포인트: {memberBalance.toLocaleString("ko-KR")} P
+  </p>
+
+  <p>
+    누적 구매 금액: {memberTotalPurchase.toLocaleString("ko-KR")}원
+  </p>
+
+  <p>
+    회원 등급: {
+      memberTotalPurchase >= 500000 ? "플래티넘" :
+      memberTotalPurchase > 250000 ? "골드" :
+      memberTotalPurchase > 150000 ? "실버" :
+      "브론즈"
+    }
+  </p>
+
+  <p>
+    포인트 적립률: {
+      memberTotalPurchase >= 500000 ? "15%" :
+      memberTotalPurchase > 250000 ? "10%" :
+      memberTotalPurchase > 150000 ? "5%" :
+      "3%"
+    }
+  </p>
+
+  <p>
+    매크로 이용권: {
+      memberTotalPurchase >= 500000 ? "1시간권 2장" :
+      memberTotalPurchase > 150000 ? "1시간권 1장" :
+      "없음"
+    }
+  </p>
+</div>
       )}
 
       <label>
