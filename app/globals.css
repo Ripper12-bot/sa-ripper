@@ -1860,3 +1860,149 @@
     width: calc(100% - 32px);
   }
 }
+
+/* SA RIPPER NOTICE DESIGN */
+#notice {
+  background: #090711;
+  color: #fff;
+  padding-top: 65px;
+  padding-bottom: 80px;
+}
+
+#notice .heading {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+#notice .heading small {
+  color: #bd80ff;
+  letter-spacing: 4px;
+  font-weight: 800;
+}
+
+#notice .heading h2 {
+  color: #fff;
+  font-size: 38px;
+  margin-top: 12px;
+}
+
+#notice .noticeList {
+  max-width: 1050px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+#notice .noticeCard {
+  padding: 26px 30px;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #21152f, #100d19);
+  border: 1px solid rgba(177, 112, 255, .25);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, .25);
+  transition: .25s ease;
+}
+
+#notice .noticeCard:hover {
+  border-color: #b66cff;
+  box-shadow: 0 10px 30px rgba(155, 75, 255, .18);
+  transform: translateY(-3px);
+}
+
+#notice .noticeCardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+#notice .noticeBadge {
+  color: #e3c7ff;
+  background: rgba(166, 91, 255, .16);
+  border: 1px solid rgba(177, 112, 255, .45);
+  padding: 6px 12px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+#notice .noticeDate {
+  color: #a99bb8;
+  font-size: 13px;
+}
+
+#notice .noticeCard h3 {
+  color: #fff;
+  font-size: 21px;
+  margin: 0 0 18px;
+}
+
+#notice .noticeContent p,
+#notice .noticeStep p,
+#notice .noticeQuote p {
+  color: #c5bacf;
+  line-height: 1.8;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+#notice .noticeSteps,
+#notice .noticeQuotes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 20px;
+}
+
+#notice .noticeStep,
+#notice .noticeQuote {
+  padding: 18px;
+  border-radius: 12px;
+  background: rgba(166, 91, 255, .08);
+  border: 1px solid rgba(177, 112, 255, .2);
+}
+
+#notice .noticeStep span {
+  color: #bd80ff;
+  font-weight: 900;
+  font-size: 13px;
+}
+
+#notice .noticeStep h4,
+#notice .noticeQuote h4 {
+  color: #e0c5ff;
+  margin: 8px 0;
+}
+
+#notice .noticeEmpty {
+  text-align: center;
+  padding: 50px 20px;
+  color: #c5bacf;
+  border: 1px dashed rgba(177, 112, 255, .4);
+  border-radius: 16px;
+}
+
+@media (max-width: 700px) {
+  #notice {
+    padding-top: 45px;
+  }
+
+  #notice .heading h2 {
+    font-size: 30px;
+  }
+
+  #notice .noticeCard {
+    padding: 20px;
+  }
+
+  #notice .noticeCard h3 {
+    font-size: 18px;
+  }
+
+  #notice .noticeSteps,
+  #notice .noticeQuotes {
+    grid-template-columns: 1fr;
+  }
+}
