@@ -256,24 +256,7 @@ async function lookupMember(){
   setDeductAmount("");
 }
 
-    const {data,error}=await supabase.rpc(
-      "deduct_member_points",
-      {
-        p_user_id:deductUserId.trim(),
-        p_points:points,
-        p_reason:"카카오톡/디스코드 주문 포인트 사용"
-      }
-    );
-
-    if(error){
-      setMsg("포인트 차감 오류: "+error.message);
-      return;
-    }
-
-    setMsg(`${data}P 차감이 완료되었습니다.`);
-    setDeductUserId("");
-    setDeductAmount("");
-  }
+  
  
   return <>
     <h2>포인트 관리</h2>
