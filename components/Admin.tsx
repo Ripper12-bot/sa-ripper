@@ -94,9 +94,16 @@ function Purchases(){
   const [description,setDescription]=useState("");
  const [deductUserId,setDeductUserId]=useState("");
 const [deductAmount,setDeductAmount]=useState("");
+
  const [memberBalance,setMemberBalance]=useState<number | null>(null);
 const [memberTotalPurchase,setMemberTotalPurchase]=useState(0);
 const [memberLookupMsg,setMemberLookupMsg]=useState("");
+
+ useEffect(()=>{
+  setMemberBalance(null);
+  setMemberTotalPurchase(0);
+  setMemberLookupMsg("");
+},[deductUserId]);
 
 async function lookupMember(){
   if(!supabase)return;
@@ -210,15 +217,44 @@ async function lookupMember(){
     loadPurchases();
   }
 
-  async function deductPoints(){
-    if(!supabase)return;
+ async function deductPoints(){
+  if(!supabase)return;
 
-    const points=Number(deductAmount);
+  const points=Number(deductAmount);
 
-    if(!deductUserId.trim() || !Number.isInteger(points) || points<=0){
-      setMsg("회원 ID와 올바른 차감 포인트를 입력해 주세요.");
-      return;
+  if(!deductUserId.trim() || !Number.isInteger(points) || points<=0){
+    setMsg("회원 ID와 올바른 차감 포인트를 입력해 주세요.");
+    return;
+  }
+
+  if(memberBalance===null){
+    setMsg("먼저 회원 정보 조회를 해주세요.");
+    return;
+  }
+
+  if(points>memberBalance){
+    setMsg(`보유 포인트가 부족합니다. 현재 잔액은 ${memberBalance.toLocaleString("ko-KR")}P입니다.`);
+    return;
+  }
+
+  const {data,error}=await supabase.rpc(
+    "deduct_member_points",
+    {
+      p_user_id:deductUserId.trim(),
+      p_points:points,
+      p_reason:"카카오톡/디스코드 주문 포인트 사용"
     }
+  );
+
+  if(error){
+    setMsg("포인트 차감 오류: "+error.message);
+    return;
+  }
+
+  setMemberBalance(prev=>prev===null?null:prev-points);
+  setMsg(`${points.toLocaleString("ko-KR")}P 차감이 완료되었습니다.`);
+  setDeductAmount("");
+}
 
     const {data,error}=await supabase.rpc(
       "deduct_member_points",
