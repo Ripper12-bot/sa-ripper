@@ -793,27 +793,62 @@ style={{ display: page === "reviews" ? "block" : "none" }}
   </div>
 </section>
 
-    <section
+   
+<section
   id="event"
-  className="section alt"
- style={{ display: page === "event" ? "block" : "none" }}
+  className="section alt eventPage"
+  style={{ display: page === "event" ? "block" : "none" }}
 >
-  <div className="wrap">
-    <div className="heading">
-      <small>SPECIAL EVENT</small>
-      <h2>이벤트</h2>
+  <div className="eventHero">
+    <div className="eventHeroInner">
+      <div className="eventHeroText">
+        <small>SA RIPPER SPECIAL</small>
+        <h1>EV<span>ENT</span></h1>
+        <p>SA RIPPER의 다양한 이벤트를 만나보세요!</p>
+        <div className="eventHeroLine"></div>
+      </div>
+
+      <div className="eventHeroVisual">
+        <div className="eventGift">🎁</div>
+        <span className="eventSpark sparkOne">✦</span>
+        <span className="eventSpark sparkTwo">✧</span>
+        <span className="eventSpark sparkThree">✦</span>
+      </div>
     </div>
-    <div className="cards">
+  </div>
+
+  <div className="wrap eventContent">
+    <div className="eventHeading">
+      <small>SPECIAL PROMOTION</small>
+      <h2>진행 중인 이벤트</h2>
+      <p>SA RIPPER에서 준비한 특별한 혜택을 확인하세요.</p>
+    </div>
+
+    <div className="eventCards">
       {events.length ? events.map(item => (
-        <article className="card" key={item.id}>
-          <small>EVENT</small>
-          <h3>{item.title}</h3>
-          <p>{item.body}</p>
+        <article className="eventCard" key={item.id}>
+          <div className="eventCardImage">
+            <span>SA RIPPER EVENT</span>
+            <div className="eventCardGift">🎁</div>
+          </div>
+
+          <div className="eventCardBody">
+            <small>EVENT</small>
+            <h3>{item.title}</h3>
+            <p>{item.body}</p>
+          </div>
         </article>
-      )) : <article className="card">진행 중인 이벤트가 없습니다.</article>}
+      )) : (
+        <article className="eventEmpty">
+          <span>🎁</span>
+          <h3>진행 중인 이벤트가 없습니다.</h3>
+          <p>새로운 이벤트를 기대해 주세요!</p>
+        </article>
+      )}
     </div>
   </div>
 </section>
+
 <section
   id="contact"
   className="contactBanner"
