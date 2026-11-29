@@ -2330,3 +2330,12 @@
     max-width: 100%;
   }
 }
+/* 모바일 배너 문구 한 줄 정렬 */
+@media (max-width: 600px) {
+  .heroPill {
+    white-space: nowrap;
+    font-size: 10px;
+    letter-spacing: 1px;
+    padding: 8px 12px;
+  }
+}
