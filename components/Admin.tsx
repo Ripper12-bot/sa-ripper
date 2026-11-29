@@ -11,7 +11,8 @@ const [editingId,setEditingId]=useState<string | null>(null);
   price:"",
   category:"서든어택",
   body:"",
-  image_url:""
+ image_url:"",
+sort_order:"0"
 });
  const [kakao,setKakao]=useState("");
  const [recovery,setRecovery]=useState(false);
