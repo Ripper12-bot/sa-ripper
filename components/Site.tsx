@@ -49,6 +49,7 @@ export default function Site({
  page?: "home" | "services" | "notices" | "event" | "reviews" | "account" | "contact";
 }) {
     const [showIntro, setShowIntro] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [introReady, setIntroReady] = useState(false);
   const [introLeaving, setIntroLeaving] = useState(false);
   
@@ -394,11 +395,20 @@ const [membership, setMembership] = useState("브론즈");
         <a className="logo" href="#">
           ♛ SA <b>RIPPER</b>
         </a>
-       <nav className="mainNav">
+       <button
+  type="button"
+  className="mobileMenuButton"
+  onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+  aria-label="메뉴 열기"
+>
+  ☰
+</button>
+
+<nav className={`mainNav ${mobileMenuOpen ? "mobileOpen" : ""}`}>
   <a href="/">HOME</a>
   <a href="/services">SERVICE</a>
   <a href="/notices">NOTICE</a>
-         <a href="/event">EVENT</a>
+  <a href="/event">EVENT</a>
   <a href="/reviews">REVIEW</a>
   <a href="/contact">CONTACT</a>
 </nav>
