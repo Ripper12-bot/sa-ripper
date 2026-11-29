@@ -21,7 +21,24 @@ sort_order:"0"
  setSession(s);
  if(event==="PASSWORD_RECOVERY")setRecovery(true);
 });return()=>data.subscription.unsubscribe();},[]);
- async function load(t=tab){if(!supabase)return;const table=t==="services"?"services":t==="notices"?"notices":t==="events"?"events":"reviews";const {data,error}=await supabase.from(table).select("*").order("created_at",{ascending:false});if(error)setMessage(error.message);else setRows((data||[]) as Row[]);}
+ async function load(t=tab){
+  if(!supabase)return;
+
+  const table=t==="services"?"services":t==="notices"?"notices":t==="events"?"events":"reviews";
+
+  let query = supabase.from(table).select("*");
+
+  if(t==="services"){
+    query = query.order("sort_order",{ascending:true});
+  }else{
+    query = query.order("created_at",{ascending:false});
+  }
+
+  const {data,error}=await query;
+
+  if(error)setMessage(error.message);
+  else setRows((data||[]) as Row[]);
+}
  useEffect(()=>{if(session)load(tab);},[session,tab]);
   async function sendRecovery(){
   if(!supabase)return;
@@ -51,7 +68,8 @@ async function save(e:React.FormEvent){
         description:draft.description,
         price:draft.price,
         category:draft.category,
-       ...(editingId ? {} : { is_active: true, sort_order: 0 })
+       is_active: editingId ? undefined : true,
+sort_order: Number(draft.sort_order) || 0
       }
     : tab==="reviews"
       ? {
@@ -86,7 +104,8 @@ async function save(e:React.FormEvent){
       price:"",
       category:"서든어택",
       body:"",
-      image_url:""
+      image_url:"",
+sort_order:"0"
     });
    setEditingId(null);
     load();
@@ -100,7 +119,8 @@ async function save(e:React.FormEvent){
     price: row.price || "",
     category: row.category || "서든어택",
     body: row.body || "",
-    image_url: ""
+    image_url: "",
+sort_order: String(row.sort_order ?? 0)
   });
 
   setEditingId(row.id);
@@ -119,6 +139,15 @@ return <main className="adminShell"><div className="adminLayout"><aside classNam
   <>
     <label>카테고리<input value={draft.category} onChange={e=>setDraft({...draft,category:e.target.value})}/></label>
     <label>가격 표시<input value={draft.price} onChange={e=>setDraft({...draft,price:e.target.value})} placeholder="예: 상담 후 안내"/></label>
+   <label>
+  정렬 순서
+  <input
+    type="number"
+    value={draft.sort_order}
+    onChange={e=>setDraft({...draft,sort_order:e.target.value})}
+    placeholder="숫자가 작을수록 먼저 표시"
+  />
+</label>
     <label>설명<textarea value={draft.description} onChange={e=>setDraft({...draft,description:e.target.value})}/></label>
   </>
 ) : tab==="notices" ? (
