@@ -120,7 +120,8 @@ sort_order: Number(draft.sort_order) || 0
             is_published:true
           };
 
-  const {error}=editingId && tab==="services"
+ 
+const {error}=editingId
   ? await supabase.from(table).update(payload).eq("id",editingId)
   : await supabase.from(table).insert(payload);
 
@@ -159,6 +160,21 @@ sort_order: String(row.sort_order ?? 0)
 
   setEditingId(row.id);
 }
+ 
+function editNotice(row: Row) {
+  setDraft({
+    title: row.title || "",
+    description: "",
+    price: "",
+    category: row.category || "공지사항",
+    body: row.body || "",
+    image_url: (row as any).image_url || "",
+    sort_order: "0"
+  });
+
+  setEditingId(row.id);
+}
+
  async function remove(id:string){if(!supabase||!confirm("정말 삭제할까요?"))return;const table=tab==="services"?"services":tab==="notices"?"notices":tab==="events"?"events":"reviews";const {error}=await supabase.from(table).delete().eq("id",id);setMessage(error?.message||"삭제했습니다.");load();}
  async function toggle(row:Row){if(!supabase)return;const table=tab==="services"?"services":tab==="reviews"?"reviews":tab==="events"?"events":"notices";const key=tab==="services"?"is_active":tab==="reviews"?"is_approved":"is_published";const {error}=await supabase.from(table).update({[key]:!row[key as keyof Row]}).eq("id",row.id);setMessage(error?.message||"상태를 변경했습니다.");load();}
  async function loadKakao(){if(!supabase)return;const {data}=await supabase.from("site_settings").select("value").eq("key","kakao_url").maybeSingle();setKakao(data?.value||"");}
@@ -212,14 +228,45 @@ return <main className="adminShell"><div className="adminLayout"><aside classNam
 ) : (
   <label>내용<textarea value={draft.body} onChange={e=>setDraft({...draft,body:e.target.value})}/></label>
 )}
-<button className="btn">
+
+<button className="btn" type="submit">
   {editingId ? "수정 완료" : "등록하기"}
-</button></form><h2>등록된 항목</h2><div className="adminRows">{rows.map(r=><article key={r.id}><div><b>{r.title}</b><p>{r.description||r.body||r.price}</p></div><div className="rowActions">
-  {tab === "services" && (
-    <button onClick={() => editService(r)}>
-      수정
-    </button>
-  )}
+</button>
+
+{editingId && (
+  <button
+    type="button"
+    onClick={() => {
+      setEditingId(null);
+      setDraft({
+        title: "",
+        description: "",
+        price: "",
+        category: "서든어택",
+        body: "",
+        image_url: "",
+        sort_order: "0"
+      });
+      setCurrentVideoUrl("");
+      setVideoFile(null);
+      setMessage("수정이 취소되었습니다.");
+    }}
+  >
+    수정 취소
+  </button>
+)}
+</form><h2>등록된 항목</h2><div className="adminRows">{rows.map(r=><article key={r.id}><div><b>{r.title}</b><p>{r.description||r.body||r.price}</p></div><div className="rowActions">
+  
+{tab === "services" ? (
+  <button onClick={() => editService(r)}>
+    수정
+  </button>
+) : (tab === "notices" || tab === "events") ? (
+  <button onClick={() => editNotice(r)}>
+    수정
+  </button>
+) : null}
+
 
   <button onClick={() => toggle(r)}>
     {tab==="services"
