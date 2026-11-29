@@ -2239,12 +2239,20 @@
     max-height: 220px;
   }
 }
+
 /* MOBILE HAMBURGER MENU */
 .mobileMenuButton {
   display: none;
 }
 
 @media (max-width: 768px) {
+  .siteNav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    position: relative;
+  }
+
   .mobileMenuButton {
     display: block;
     margin-left: auto;
@@ -2255,18 +2263,25 @@
     border-radius: 8px;
     font-size: 24px;
     cursor: pointer;
+    position: relative;
+    z-index: 1001;
+    pointer-events: auto;
   }
 
   .mainNav {
-    display: none;
+    display: none !important;
     width: 100%;
+    flex-basis: 100%;
+    box-sizing: border-box;
     flex-direction: column;
     align-items: center;
     gap: 18px;
     padding: 20px 0;
+    position: relative;
+    z-index: 1000;
   }
 
   .mainNav.mobileOpen {
-    display: flex;
+    display: flex !important;
   }
 }
