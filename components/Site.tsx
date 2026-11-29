@@ -10,6 +10,7 @@ type Item = {
   description: string | null;
   price: string | null;
   category: string | null;
+  video_url?: string | null;
   created_at?: string;
 };
 function parsePrice(price: string | null) {
@@ -531,11 +532,19 @@ style={{ display: page === "services" || page === "notices" || page === "reviews
 
 {selectedServiceId === item.id && (
   <div className="serviceDetail">
-    <h4>{item.title} 상세 안내</h4>
-    <p>{item.description || "상세 설명이 준비 중입니다."}</p>
+    <h4>{item.title} 소개 영상</h4>
+    {item.video_url ? (
+      <video
+        className="serviceVideo"
+        src={item.video_url}
+        controls
+        playsInline
+      />
+    ) : (
+      <p>등록된 영상이 없습니다.</p>
+    )}
   </div>
 )}
-
         <div className="serviceContactButtons">
           <a
             className="btn full"
