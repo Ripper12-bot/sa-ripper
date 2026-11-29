@@ -2285,3 +2285,17 @@
     display: flex !important;
   }
 }
+/* SERVICE VIDEO */
+.serviceVideo {
+  display: block;
+  width: 100%;
+  max-height: 420px;
+  border-radius: 12px;
+  background: #000;
+}
+
+@media (max-width: 768px) {
+  .serviceVideo {
+    max-height: 240px;
+  }
+}
