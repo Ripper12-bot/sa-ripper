@@ -2299,3 +2299,34 @@
     max-height: 240px;
   }
 }
+/* SA RIPPER 메인 배너 배경 이미지 */
+.mainHero {
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(5, 5, 8, 0.92) 0%,
+      rgba(5, 5, 8, 0.68) 42%,
+      rgba(5, 5, 8, 0.12) 100%
+    ),
+    url("/hero-bg.png");
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+}
+
+/* 모바일 배너 배경 */
+@media (max-width: 600px) {
+  .mainHero {
+    min-height: 600px;
+    background-position: 62% center;
+    background-size: cover;
+  }
+
+  .heroInner {
+    min-height: 600px;
+  }
+
+  .heroText {
+    max-width: 100%;
+  }
+}
