@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
-type Row = {id:string; title:string; description?:string; price?:string; category?:string; body?:string; is_active?:boolean; is_published?:boolean; is_approved?:boolean; sort_order?:number; created_at?:string};
+type Row = {id:string; title:string; description?:string; price?:string; category?:string; body?:string; video_url?:string; is_active?:boolean; is_published?:boolean; is_approved?:boolean; sort_order?:number; created_at?:string};
 export default function Admin(){
  const [session,setSession]=useState<any>(null),[tab,setTab]=useState("services"),[rows,setRows]=useState<Row[]>([]),[message,setMessage]=useState(""),[email,setEmail]=useState(""),[password,setPassword]=useState("");
 const [editingId,setEditingId]=useState<string | null>(null);
@@ -15,6 +15,8 @@ const [editingId,setEditingId]=useState<string | null>(null);
 sort_order:"0"
 });
  const [kakao,setKakao]=useState("");
+ const [videoFile,setVideoFile]=useState<File | null>(null);
+const [currentVideoUrl,setCurrentVideoUrl]=useState("");
  const [recovery,setRecovery]=useState(false);
  const [newPassword,setNewPassword]=useState("");
  useEffect(()=>{if(!supabase)return;supabase.auth.getSession().then(({data})=>setSession(data.session));const {data}=supabase.auth.onAuthStateChange((event,s)=>{
@@ -55,19 +57,46 @@ sort_order:"0"
   else{setMessage("비밀번호가 변경되었습니다.");setRecovery(false);setNewPassword("");}
  }
  async function login(e:React.FormEvent){e.preventDefault();if(!supabase)return;const {data,error}=await supabase.auth.signInWithPassword({email,password});if(error)setMessage("로그인 실패: 아이디(이메일)와 비밀번호를 확인하세요.");else{setSession(data.session);setMessage("로그인되었습니다.");}}
+async function uploadServiceVideo(){
+  if(!supabase || !videoFile) return null;
 
+  const fileExt = videoFile.name.split(".").pop();
+  const fileName = `${Date.now()}-${crypto.randomUUID()}.${fileExt}`;
+
+  const {error} = await supabase.storage
+    .from("service-videos")
+    .upload(fileName, videoFile);
+
+  if(error){
+    setMessage("영상 업로드 실패: " + error.message);
+    return null;
+  }
+
+  const {data} = supabase.storage
+    .from("service-videos")
+    .getPublicUrl(fileName);
+
+  return data.publicUrl;
+}
 async function save(e:React.FormEvent){
   e.preventDefault();
   if(!supabase)return;
 
   let table=tab==="services"?"services":tab==="notices"?"notices":tab==="events"?"events":"reviews";
 
-  let payload:any=tab==="services"
+const videoUrl = videoFile
+  ? await uploadServiceVideo()
+  : currentVideoUrl;
+
+if(videoFile && !videoUrl) return;
+
+let payload:any=tab==="services"
     ? {
         title:draft.title,
         description:draft.description,
         price:draft.price,
         category:draft.category,
+     video_url: videoUrl,
        is_active: editingId ? undefined : true,
 sort_order: Number(draft.sort_order) || 0
       }
@@ -107,6 +136,8 @@ sort_order: Number(draft.sort_order) || 0
       image_url:"",
 sort_order:"0"
     });
+   setVideoFile(null);
+setCurrentVideoUrl("");
    setEditingId(null);
     load();
   }
@@ -121,7 +152,10 @@ sort_order:"0"
     body: row.body || "",
     image_url: "",
 sort_order: String(row.sort_order ?? 0)
-  });
+   });
+
+  setCurrentVideoUrl(row.video_url || "");
+  setVideoFile(null);
 
   setEditingId(row.id);
 }
@@ -149,6 +183,16 @@ return <main className="adminShell"><div className="adminLayout"><aside classNam
   />
 </label>
     <label>설명<textarea value={draft.description} onChange={e=>setDraft({...draft,description:e.target.value})}/></label>
+   <label>
+  상품 소개 영상 (MP4)
+  <input
+    type="file"
+    accept="video/mp4"
+    onChange={e=>{
+      setVideoFile(e.target.files?.[0] || null);
+    }}
+  />
+</label>
   </>
 ) : tab==="notices" ? (
   <>
