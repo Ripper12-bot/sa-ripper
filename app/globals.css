@@ -2239,3 +2239,34 @@
     max-height: 220px;
   }
 }
+/* MOBILE HAMBURGER MENU */
+.mobileMenuButton {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .mobileMenuButton {
+    display: block;
+    margin-left: auto;
+    padding: 8px 14px;
+    color: #fff;
+    background: #21152e;
+    border: 1px solid #a65bff;
+    border-radius: 8px;
+    font-size: 24px;
+    cursor: pointer;
+  }
+
+  .mainNav {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    padding: 20px 0;
+  }
+
+  .mainNav.mobileOpen {
+    display: flex;
+  }
+}
