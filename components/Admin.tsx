@@ -78,7 +78,7 @@ async function save(e:React.FormEvent){
 
   if(error)setMessage("저장 실패: "+error.message);
   else{
-    setMessage("등록되었습니다.");
+    setMessage(editingId ? "수정되었습니다." : "등록되었습니다.");
     setDraft({
       title:"",
       description:"",
