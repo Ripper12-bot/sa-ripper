@@ -2203,3 +2203,39 @@
   max-height: 280px;
   object-fit: cover;
 }
+/* MOBILE OPTIMIZATION */
+@media (max-width: 768px) {
+  .wrap {
+    width: calc(100% - 32px);
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .priceCard {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .section {
+    padding-top: 55px;
+    padding-bottom: 55px;
+  }
+
+  .btn {
+    max-width: 100%;
+  }
+
+  input,
+  select,
+  textarea {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .noticeImage img {
+    max-height: 220px;
+  }
+}
