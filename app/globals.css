@@ -2420,3 +2420,26 @@
     padding: 13px 15px;
   }
 }
+/* SA RIPPER 문의 카드 색상 통일 */
+.serviceContactCard {
+  background: #111 !important;
+  border: 1px solid #303030;
+}
+
+.serviceContactCard:hover {
+  background: #191010 !important;
+  border-color: #e32636;
+  box-shadow: 0 0 18px rgba(227, 38, 54, 0.2);
+}
+
+.contactInfo strong {
+  color: #ffffff !important;
+}
+
+.contactInfo small {
+  color: #999999 !important;
+}
+
+.contactArrow {
+  color: #ff4655 !important;
+}
