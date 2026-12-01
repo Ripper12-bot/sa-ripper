@@ -546,24 +546,34 @@ style={{ display: page === "services" || page === "notices" || page === "reviews
   </div>
 )}
         <div className="serviceContactButtons">
-          <a
-            className="btn full"
-            href="https://open.kakao.com/o/g7uT2zYi"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            카카오톡 상품 문의 →
-          </a>
+  <a
+    className="serviceContactCard kakaoContact"
+    href="https://open.kakao.com/o/g7uT2zYi"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    <span className="contactLogo kakaoLogo">TALK</span>
+    <span className="contactInfo">
+      <strong>카카오톡 상담</strong>
+      <small>빠른 상품 문의 및 주문 상담</small>
+    </span>
+    <span className="contactArrow">↗</span>
+  </a>
 
-          <a
-            className="btn full"
-            href="https://discord.gg/V8uzyT9zW"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            디스코드 상품 문의 →
-          </a>
-        </div>
+  <a
+    className="serviceContactCard discordContact"
+    href="https://discord.gg/V8uzyT9zW"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    <span className="contactLogo discordLogo">D</span>
+    <span className="contactInfo">
+      <strong>디스코드 상담</strong>
+      <small>커뮤니티 및 주문 상담</small>
+    </span>
+    <span className="contactArrow">↗</span>
+  </a>
+</div>
       </article>
     ))
   ) : (
