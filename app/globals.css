@@ -2339,3 +2339,84 @@
     padding: 8px 12px;
   }
 }
+/* 상품 문의 카드 디자인 */
+.serviceContactButtons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.serviceContactCard {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  min-height: 82px;
+  padding: 16px 20px;
+  background: linear-gradient(110deg, #191919, #101010);
+  border: 1px solid #383838;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: .25s ease;
+}
+
+.serviceContactCard:hover {
+  border-color: #e32636;
+  background: linear-gradient(110deg, #251014, #151010);
+  box-shadow: 0 0 20px rgba(227, 38, 54, .18);
+  transform: translateY(-2px);
+}
+
+.contactLogo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 900;
+}
+
+.kakaoLogo {
+  background: #fee500;
+  color: #191600;
+}
+
+.discordLogo {
+  background: #5865f2;
+  color: #fff;
+  font-size: 23px;
+}
+
+.contactInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+}
+
+.contactInfo strong {
+  color: #fff;
+  font-size: 15px;
+}
+
+.contactInfo small {
+  color: #999;
+  font-size: 12px;
+}
+
+.contactArrow {
+  color: #ff4655;
+  font-size: 23px;
+  font-weight: 800;
+}
+
+@media (max-width: 540px) {
+  .serviceContactCard {
+    min-height: 76px;
+    padding: 13px 15px;
+  }
+}
